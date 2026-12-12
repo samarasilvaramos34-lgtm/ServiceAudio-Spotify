@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".ResumoPDF">
+
+    <!-- Barra de Título Superior (Ex: Resumo.pdf) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarPdf"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#00385B"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:title="Resumo.pdf"
+        app:titleTextColor="@android:color/white" />
+
+    <!-- Mini-player Flutuante -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMiniPlayer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        app:cardBackgroundColor="#F5F5F5"
+        app:cardCornerRadius="8dp"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarPdf">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_media_play"
+                app:tint="#005B41"
+                tools:ignore="ContentDescription" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Aulas em áudio"
+                    android:textColor="@android:color/black"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Reproduzindo: O que é um Service?"
+                    android:textColor="@android:color/darker_gray"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Conteúdo do PDF (Títulos e Linhas simulando texto) -->
+    <TextView
+        android:id="@+id/tvTituloSecao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        android:text="Serviços no Android"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardMiniPlayer" />
+
+    <TextView
+        android:id="@+id/tvSubSecao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
+        android:text="Ciclo de vida"
+        android:textColor="@android:color/darker_gray"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTituloSecao" />
+
+    <!-- Simulação das linhas de texto do PDF -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSubSecao">
+
+        <!-- Linhas cinzas simulando o corpo de texto -->
+        <View android:layout_width="match_parent" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+        <View android:layout_width="250dp" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="16dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+        <View android:layout_width="match_parent" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+        <View android:layout_width="180dp" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="16dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="12dp" android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+        <View android:layout_width="220dp" android:layout_height="12dp" android:background="#E0E0E0"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
